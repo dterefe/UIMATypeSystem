@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<typeSystemDescription xmlns="http://uima.apache.org/resourceSpecifier">
+    <name>DomainTypeSystem</name>
+    <description>Generic domain units and associations.</description>
+    <version>1.0</version>
+    <vendor>Text Technology Lab</vendor>
+
+    <types>
+        <typeDescription>
+            <name>org.texttechnologylab.annotation.domain.Domain</name>
+            <description>Superclass for identity-bearing domain units.</description>
+            <supertypeName>uima.cas.AnnotationBase</supertypeName>
+            <features>
+                <featureDescription>
+                    <name>id</name>
+                    <description>Stable identity.</description>
+                    <rangeTypeName>uima.cas.String</rangeTypeName>
+                </featureDescription>
+                <featureDescription>
+                    <name>name</name>
+                    <description>Human-readable name.</description>
+                    <rangeTypeName>uima.cas.String</rangeTypeName>
+                </featureDescription>
+                <featureDescription>
+                    <name>uri</name>
+                    <description>External URI.</description>
+                    <rangeTypeName>uima.cas.String</rangeTypeName>
+                </featureDescription>
+                <featureDescription>
+                    <name>metadata</name>
+                    <description>Optional JSON payload.</description>
+                    <rangeTypeName>uima.cas.String</rangeTypeName>
+                </featureDescription>
+            </features>
+        </typeDescription>
+
+        <typeDescription>
+            <name>org.texttechnologylab.annotation.domain.Association</name>
+            <description>Superclass for domain associations.</description>
+            <supertypeName>uima.cas.AnnotationBase</supertypeName>
+            <features>
+                <featureDescription>
+                    <name>id</name>
+                    <description>Stable identity.</description>
+                    <rangeTypeName>uima.cas.String</rangeTypeName>
+                </featureDescription>
+                <featureDescription>
+                    <name>name</name>
+                    <description>Human-readable name.</description>
+                    <rangeTypeName>uima.cas.String</rangeTypeName>
+                </featureDescription>
+                <featureDescription>
+                    <name>metadata</name>
+                    <description>Optional JSON payload.</description>
+                    <rangeTypeName>uima.cas.String</rangeTypeName>
+                </featureDescription>
+            </features>
+        </typeDescription>
+
+        <typeDescription>
+            <name>org.texttechnologylab.annotation.domain.Membership</name>
+            <description>Whole-part association.</description>
+            <supertypeName>org.texttechnologylab.annotation.domain.Association</supertypeName>
+            <features>
+                <featureDescription>
+                    <name>whole</name>
+                    <description>Containing domain unit.</description>
+                    <rangeTypeName>org.texttechnologylab.annotation.domain.Domain</rangeTypeName>
+                </featureDescription>
+                <featureDescription>
+                    <name>part</name>
+                    <description>Contained domain unit.</description>
+                    <rangeTypeName>org.texttechnologylab.annotation.domain.Domain</rangeTypeName>
+                </featureDescription>
+                <featureDescription>
+                    <name>order</name>
+                    <description>Order of the part within the whole.</description>
+                    <rangeTypeName>uima.cas.Integer</rangeTypeName>
+                </featureDescription>
+            </features>
+        </typeDescription>
+
+        <typeDescription>
+            <name>org.texttechnologylab.annotation.domain.Sequence</name>
+            <description>Sequential association.</description>
+            <supertypeName>org.texttechnologylab.annotation.domain.Association</supertypeName>
+            <features>
+                <featureDescription>
+                    <name>previous</name>
+                    <description>Previous domain unit.</description>
+                    <rangeTypeName>org.texttechnologylab.annotation.domain.Domain</rangeTypeName>
+                </featureDescription>
+                <featureDescription>
+                    <name>next</name>
+                    <description>Next domain unit.</description>
+                    <rangeTypeName>org.texttechnologylab.annotation.domain.Domain</rangeTypeName>
+                </featureDescription>
+                <featureDescription>
+                    <name>order</name>
+                    <description>Sequence order.</description>
+                    <rangeTypeName>uima.cas.Integer</rangeTypeName>
+                </featureDescription>
+            </features>
+        </typeDescription>
+
+        <typeDescription>
+            <name>org.texttechnologylab.annotation.domain.Reference</name>
+            <description>Reference association.</description>
+            <supertypeName>org.texttechnologylab.annotation.domain.Association</supertypeName>
+            <features>
+                <featureDescription>
+                    <name>context</name>
+                    <description>Domain unit where the reference is made.</description>
+                    <rangeTypeName>org.texttechnologylab.annotation.domain.Domain</rangeTypeName>
+                </featureDescription>
+                <featureDescription>
+                    <name>referent</name>
+                    <description>Referenced domain unit.</description>
+                    <rangeTypeName>org.texttechnologylab.annotation.domain.Domain</rangeTypeName>
+                </featureDescription>
+                <featureDescription>
+                    <name>role</name>
+                    <description>Reference role.</description>
+                    <rangeTypeName>uima.cas.String</rangeTypeName>
+                </featureDescription>
+            </features>
+        </typeDescription>
+
+        <typeDescription>
+            <name>org.texttechnologylab.annotation.domain.Equivalence</name>
+            <description>Equivalence association.</description>
+            <supertypeName>org.texttechnologylab.annotation.domain.Association</supertypeName>
+            <features>
+                <featureDescription>
+                    <name>one</name>
+                    <description>One equivalent domain unit.</description>
+                    <rangeTypeName>org.texttechnologylab.annotation.domain.Domain</rangeTypeName>
+                </featureDescription>
+                <featureDescription>
+                    <name>other</name>
+                    <description>Other equivalent domain unit.</description>
+                    <rangeTypeName>org.texttechnologylab.annotation.domain.Domain</rangeTypeName>
+                </featureDescription>
+                <featureDescription>
+                    <name>basis</name>
+                    <description>Basis of equivalence.</description>
+                    <rangeTypeName>uima.cas.String</rangeTypeName>
+                </featureDescription>
+            </features>
+        </typeDescription>
+    </types>
+</typeSystemDescription>

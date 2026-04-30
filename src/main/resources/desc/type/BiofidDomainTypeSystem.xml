@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<typeSystemDescription xmlns="http://uima.apache.org/resourceSpecifier">
+    <name>BiofidDomainTypeSystem</name>
+    <description>BIOfid domain units.</description>
+    <version>1.0</version>
+    <vendor>Text Technology Lab</vendor>
+
+    <imports>
+        <import location="DomainTypeSystem.xml"/>
+    </imports>
+
+    <types>
+        <typeDescription>
+            <name>org.texttechnologylab.annotation.biofid.Collection</name>
+            <description>Dataset collection.</description>
+            <supertypeName>org.texttechnologylab.annotation.domain.Domain</supertypeName>
+        </typeDescription>
+
+        <typeDescription>
+            <name>org.texttechnologylab.annotation.biofid.Journal</name>
+            <description>Journal or periodical.</description>
+            <supertypeName>org.texttechnologylab.annotation.domain.Domain</supertypeName>
+        </typeDescription>
+
+        <typeDescription>
+            <name>org.texttechnologylab.annotation.biofid.Volume</name>
+            <description>Volume.</description>
+            <supertypeName>org.texttechnologylab.annotation.domain.Domain</supertypeName>
+            <features>
+                <featureDescription>
+                    <name>number</name>
+                    <description>Volume number or volume text.</description>
+                    <rangeTypeName>uima.cas.String</rangeTypeName>
+                </featureDescription>
+                <featureDescription>
+                    <name>year</name>
+                    <description>Publication year.</description>
+                    <rangeTypeName>uima.cas.String</rangeTypeName>
+                </featureDescription>
+            </features>
+        </typeDescription>
+
+        <typeDescription>
+            <name>org.texttechnologylab.annotation.biofid.Issue</name>
+            <description>Issue.</description>
+            <supertypeName>org.texttechnologylab.annotation.domain.Domain</supertypeName>
+            <features>
+                <featureDescription>
+                    <name>number</name>
+                    <description>Issue number or issue text.</description>
+                    <rangeTypeName>uima.cas.String</rangeTypeName>
+                </featureDescription>
+                <featureDescription>
+                    <name>year</name>
+                    <description>Publication year.</description>
+                    <rangeTypeName>uima.cas.String</rangeTypeName>
+                </featureDescription>
+            </features>
+        </typeDescription>
+
+        <typeDescription>
+            <name>org.texttechnologylab.annotation.biofid.Article</name>
+            <description>Article or document-level publication unit.</description>
+            <supertypeName>org.texttechnologylab.annotation.domain.Domain</supertypeName>
+            <features>
+                <featureDescription>
+                    <name>year</name>
+                    <description>Publication year.</description>
+                    <rangeTypeName>uima.cas.String</rangeTypeName>
+                </featureDescription>
+                <featureDescription>
+                    <name>language</name>
+                    <description>Article language.</description>
+                    <rangeTypeName>uima.cas.String</rangeTypeName>
+                </featureDescription>
+                <featureDescription>
+                    <name>kind</name>
+                    <description>Publication unit kind.</description>
+                    <rangeTypeName>uima.cas.String</rangeTypeName>
+                </featureDescription>
+                <featureDescription>
+                    <name>vendor</name>
+                    <description>Vendor.</description>
+                    <rangeTypeName>uima.cas.String</rangeTypeName>
+                </featureDescription>
+                <featureDescription>
+                    <name>doi</name>
+                    <description>DOI.</description>
+                    <rangeTypeName>uima.cas.String</rangeTypeName>
+                </featureDescription>
+                <featureDescription>
+                    <name>license</name>
+                    <description>License URI or rights statement.</description>
+                    <rangeTypeName>uima.cas.String</rangeTypeName>
+                </featureDescription>
+                <featureDescription>
+                    <name>pdf</name>
+                    <description>PDF URI.</description>
+                    <rangeTypeName>uima.cas.String</rangeTypeName>
+                </featureDescription>
+                <featureDescription>
+                    <name>pages</name>
+                    <description>Page span or page statement.</description>
+                    <rangeTypeName>uima.cas.String</rangeTypeName>
+                </featureDescription>
+                <featureDescription>
+                    <name>abstractText</name>
+                    <description>Abstract text.</description>
+                    <rangeTypeName>uima.cas.String</rangeTypeName>
+                </featureDescription>
+            </features>
+        </typeDescription>
+
+        <typeDescription>
+            <name>org.texttechnologylab.annotation.biofid.Page</name>
+            <description>Page-level publication unit.</description>
+            <supertypeName>org.texttechnologylab.annotation.domain.Domain</supertypeName>
+            <features>
+                <featureDescription>
+                    <name>number</name>
+                    <description>Page number.</description>
+                    <rangeTypeName>uima.cas.Integer</rangeTypeName>
+                </featureDescription>
+            </features>
+        </typeDescription>
+    </types>
+</typeSystemDescription>
