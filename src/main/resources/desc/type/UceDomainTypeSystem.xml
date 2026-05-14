@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<typeSystemDescription xmlns="http://uima.apache.org/resourceSpecifier">
+    <name>UceDomainTypeSystem</name>
+    <description>UCE import, corpus, document, page, view, type, annotation, and operation domains.</description>
+    <version>1.0</version>
+    <vendor>Text Technology Lab</vendor>
+
+    <imports>
+        <import location="DomainTypeSystem.xml"/>
+    </imports>
+
+    <types>
+        <typeDescription>
+            <name>org.texttechnologylab.annotation.uce.UCEImport</name>
+            <description>Procedural UCE import domain.</description>
+            <supertypeName>org.texttechnologylab.annotation.domain.Domain</supertypeName>
+            <features>
+                <featureDescription><name>status</name><rangeTypeName>uima.cas.String</rangeTypeName></featureDescription>
+                <featureDescription><name>startedAt</name><rangeTypeName>uima.cas.String</rangeTypeName></featureDescription>
+                <featureDescription><name>finishedAt</name><rangeTypeName>uima.cas.String</rangeTypeName></featureDescription>
+            </features>
+        </typeDescription>
+
+        <typeDescription>
+            <name>org.texttechnologylab.annotation.uce.UCECorpus</name>
+            <description>UCE corpus identity domain.</description>
+            <supertypeName>org.texttechnologylab.annotation.domain.Domain</supertypeName>
+            <features>
+                <featureDescription><name>configHash</name><rangeTypeName>uima.cas.String</rangeTypeName></featureDescription>
+                <featureDescription><name>sourcePath</name><rangeTypeName>uima.cas.String</rangeTypeName></featureDescription>
+            </features>
+        </typeDescription>
+
+        <typeDescription>
+            <name>org.texttechnologylab.annotation.uce.UCEDocument</name>
+            <description>UCE document identity domain.</description>
+            <supertypeName>org.texttechnologylab.annotation.domain.Domain</supertypeName>
+            <features>
+                <featureDescription><name>corpusId</name><rangeTypeName>uima.cas.String</rangeTypeName></featureDescription>
+                <featureDescription><name>documentId</name><rangeTypeName>uima.cas.String</rangeTypeName></featureDescription>
+                <featureDescription><name>sourcePath</name><rangeTypeName>uima.cas.String</rangeTypeName></featureDescription>
+            </features>
+        </typeDescription>
+
+        <typeDescription>
+            <name>org.texttechnologylab.annotation.uce.UCEPage</name>
+            <description>UCE page identity domain.</description>
+            <supertypeName>org.texttechnologylab.annotation.domain.Domain</supertypeName>
+            <features>
+                <featureDescription><name>corpusId</name><rangeTypeName>uima.cas.String</rangeTypeName></featureDescription>
+                <featureDescription><name>documentId</name><rangeTypeName>uima.cas.String</rangeTypeName></featureDescription>
+                <featureDescription><name>pageNumber</name><rangeTypeName>uima.cas.Integer</rangeTypeName></featureDescription>
+            </features>
+        </typeDescription>
+
+        <typeDescription>
+            <name>org.texttechnologylab.annotation.uce.UCEView</name>
+            <description>UCE CAS/import view domain.</description>
+            <supertypeName>org.texttechnologylab.annotation.domain.Domain</supertypeName>
+            <features>
+                <featureDescription><name>viewName</name><rangeTypeName>uima.cas.String</rangeTypeName></featureDescription>
+            </features>
+        </typeDescription>
+
+        <typeDescription>
+            <name>org.texttechnologylab.annotation.uce.UCEType</name>
+            <description>UCE-recognized UIMA feature-structure type domain.</description>
+            <supertypeName>org.texttechnologylab.annotation.domain.Domain</supertypeName>
+            <features>
+                <featureDescription><name>typeName</name><rangeTypeName>uima.cas.String</rangeTypeName></featureDescription>
+                <featureDescription><name>superTypeName</name><rangeTypeName>uima.cas.String</rangeTypeName></featureDescription>
+            </features>
+        </typeDescription>
+
+        <typeDescription>
+            <name>org.texttechnologylab.annotation.uce.UCEAnnotation</name>
+            <description>UCE individual feature-structure or annotation identity domain.</description>
+            <supertypeName>org.texttechnologylab.annotation.domain.Domain</supertypeName>
+            <features>
+                <featureDescription><name>typeName</name><rangeTypeName>uima.cas.String</rangeTypeName></featureDescription>
+                <featureDescription><name>beginOffset</name><rangeTypeName>uima.cas.Integer</rangeTypeName></featureDescription>
+                <featureDescription><name>endOffset</name><rangeTypeName>uima.cas.Integer</rangeTypeName></featureDescription>
+                <featureDescription><name>coveredText</name><rangeTypeName>uima.cas.String</rangeTypeName></featureDescription>
+                <featureDescription><name>featureJson</name><rangeTypeName>uima.cas.String</rangeTypeName></featureDescription>
+            </features>
+        </typeDescription>
+
+        <typeDescription>
+            <name>org.texttechnologylab.annotation.uce.UCEOperation</name>
+            <description>UCE procedural operation domain.</description>
+            <supertypeName>org.texttechnologylab.annotation.domain.Domain</supertypeName>
+            <features>
+                <featureDescription><name>operationName</name><rangeTypeName>uima.cas.String</rangeTypeName></featureDescription>
+                <featureDescription><name>status</name><rangeTypeName>uima.cas.String</rangeTypeName></featureDescription>
+                <featureDescription><name>retries</name><rangeTypeName>uima.cas.Integer</rangeTypeName></featureDescription>
+                <featureDescription><name>error</name><rangeTypeName>uima.cas.String</rangeTypeName></featureDescription>
+            </features>
+        </typeDescription>
+    </types>
+</typeSystemDescription>

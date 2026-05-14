@@ -1,55 +1,33 @@
 package org.texttechnologylab.annotation.domain;
 
+import org.apache.uima.cas.impl.CASImpl;
+import org.apache.uima.cas.impl.TypeImpl;
 import org.apache.uima.jcas.JCas;
 import org.apache.uima.jcas.JCasRegistry;
-import org.apache.uima.jcas.cas.TOP_Type;
 
 public class Equivalence extends Association {
-  @SuppressWarnings("hiding")
-  public final static int typeIndexID = JCasRegistry.register(Equivalence.class);
-  @SuppressWarnings("hiding")
-  public final static int type = typeIndexID;
+  public static final String _TypeName = "org.texttechnologylab.annotation.domain.Equivalence";
+  public static final int typeIndexID = JCasRegistry.register(Equivalence.class);
+  public static final int type = typeIndexID;
+
   @Override
   public int getTypeIndexID() { return typeIndexID; }
 
   protected Equivalence() {}
-  public Equivalence(int addr, TOP_Type type) { super(addr, type); readObject(); }
-  public Equivalence(JCas jcas) { super(jcas); readObject(); }
-  private void readObject() {}
 
-  public Domain getOne() {
-    if (Equivalence_Type.featOkTst && ((Equivalence_Type) jcasType).casFeat_one == null)
-      jcasType.jcas.throwFeatMissing("one", "org.texttechnologylab.annotation.domain.Equivalence");
-    return (Domain) (jcasType.ll_cas.ll_getFSForRef(jcasType.ll_cas.ll_getRefValue(addr, ((Equivalence_Type) jcasType).casFeatCode_one)));
-  }
+  public Equivalence(TypeImpl type, CASImpl cas) { super(type, cas); }
 
-  public void setOne(Domain v) {
-    if (Equivalence_Type.featOkTst && ((Equivalence_Type) jcasType).casFeat_one == null)
-      jcasType.jcas.throwFeatMissing("one", "org.texttechnologylab.annotation.domain.Equivalence");
-    jcasType.ll_cas.ll_setRefValue(addr, ((Equivalence_Type) jcasType).casFeatCode_one, jcasType.ll_cas.ll_getFSRef(v));
-  }
+  public Equivalence(JCas jcas) { super(jcas); }
 
-  public Domain getOther() {
-    if (Equivalence_Type.featOkTst && ((Equivalence_Type) jcasType).casFeat_other == null)
-      jcasType.jcas.throwFeatMissing("other", "org.texttechnologylab.annotation.domain.Equivalence");
-    return (Domain) (jcasType.ll_cas.ll_getFSForRef(jcasType.ll_cas.ll_getRefValue(addr, ((Equivalence_Type) jcasType).casFeatCode_other)));
-  }
+  public Domain getOne() { return getFeature("one"); }
 
-  public void setOther(Domain v) {
-    if (Equivalence_Type.featOkTst && ((Equivalence_Type) jcasType).casFeat_other == null)
-      jcasType.jcas.throwFeatMissing("other", "org.texttechnologylab.annotation.domain.Equivalence");
-    jcasType.ll_cas.ll_setRefValue(addr, ((Equivalence_Type) jcasType).casFeatCode_other, jcasType.ll_cas.ll_getFSRef(v));
-  }
+  public void setOne(Domain value) { setFeature("one", value); }
 
-  public String getBasis() {
-    if (Equivalence_Type.featOkTst && ((Equivalence_Type) jcasType).casFeat_basis == null)
-      jcasType.jcas.throwFeatMissing("basis", "org.texttechnologylab.annotation.domain.Equivalence");
-    return jcasType.ll_cas.ll_getStringValue(addr, ((Equivalence_Type) jcasType).casFeatCode_basis);
-  }
+  public Domain getOther() { return getFeature("other"); }
 
-  public void setBasis(String v) {
-    if (Equivalence_Type.featOkTst && ((Equivalence_Type) jcasType).casFeat_basis == null)
-      jcasType.jcas.throwFeatMissing("basis", "org.texttechnologylab.annotation.domain.Equivalence");
-    jcasType.ll_cas.ll_setStringValue(addr, ((Equivalence_Type) jcasType).casFeatCode_basis, v);
-  }
+  public void setOther(Domain value) { setFeature("other", value); }
+
+  public String getBasis() { return getStringFeature("basis"); }
+
+  public void setBasis(String value) { setStringFeature("basis", value); }
 }

@@ -1,19 +1,22 @@
 package org.texttechnologylab.annotation.biofid;
 
+import org.apache.uima.cas.impl.CASImpl;
+import org.apache.uima.cas.impl.TypeImpl;
 import org.apache.uima.jcas.JCas;
 import org.apache.uima.jcas.JCasRegistry;
-import org.apache.uima.jcas.cas.TOP_Type;
 import org.texttechnologylab.annotation.domain.Domain;
 
 public class Journal extends Domain {
-  @SuppressWarnings("hiding")
-  public final static int typeIndexID = JCasRegistry.register(Journal.class);
-  @SuppressWarnings("hiding")
-  public final static int type = typeIndexID;
+  public static final String _TypeName = "org.texttechnologylab.annotation.biofid.Journal";
+  public static final int typeIndexID = JCasRegistry.register(Journal.class);
+  public static final int type = typeIndexID;
+
   @Override
   public int getTypeIndexID() { return typeIndexID; }
+
   protected Journal() {}
-  public Journal(int addr, TOP_Type type) { super(addr, type); readObject(); }
-  public Journal(JCas jcas) { super(jcas); readObject(); }
-  private void readObject() {}
+
+  public Journal(TypeImpl type, CASImpl cas) { super(type, cas); }
+
+  public Journal(JCas jcas) { super(jcas); }
 }

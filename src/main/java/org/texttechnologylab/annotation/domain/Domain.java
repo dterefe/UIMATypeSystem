@@ -1,77 +1,81 @@
 package org.texttechnologylab.annotation.domain;
 
+import org.apache.uima.cas.Feature;
+import org.apache.uima.cas.FeatureStructure;
+import org.apache.uima.cas.impl.CASImpl;
+import org.apache.uima.cas.impl.TypeImpl;
 import org.apache.uima.jcas.JCas;
 import org.apache.uima.jcas.JCasRegistry;
-import org.apache.uima.jcas.cas.TOP_Type;
 import org.apache.uima.jcas.cas.AnnotationBase;
 
 public class Domain extends AnnotationBase {
-  @SuppressWarnings("hiding")
-  public final static int typeIndexID = JCasRegistry.register(Domain.class);
-  @SuppressWarnings("hiding")
-  public final static int type = typeIndexID;
+  public static final String _TypeName = "org.texttechnologylab.annotation.domain.Domain";
+  public static final int typeIndexID = JCasRegistry.register(Domain.class);
+  public static final int type = typeIndexID;
+
   @Override
   public int getTypeIndexID() { return typeIndexID; }
 
   protected Domain() {}
 
-  public Domain(int addr, TOP_Type type) {
-    super(addr, type);
-    readObject();
+  public Domain(TypeImpl type, CASImpl cas) {
+    super(type, cas);
   }
 
   public Domain(JCas jcas) {
     super(jcas);
-    readObject();
   }
 
-  private void readObject() {}
-
-  public String getId() {
-    if (Domain_Type.featOkTst && ((Domain_Type) jcasType).casFeat_id == null)
-      jcasType.jcas.throwFeatMissing("id", "org.texttechnologylab.annotation.domain.Domain");
-    return jcasType.ll_cas.ll_getStringValue(addr, ((Domain_Type) jcasType).casFeatCode_id);
+  protected String getStringFeature(String name) {
+    Feature feature = getType().getFeatureByBaseName(name);
+    return feature == null ? null : getStringValue(feature);
   }
 
-  public void setId(String v) {
-    if (Domain_Type.featOkTst && ((Domain_Type) jcasType).casFeat_id == null)
-      jcasType.jcas.throwFeatMissing("id", "org.texttechnologylab.annotation.domain.Domain");
-    jcasType.ll_cas.ll_setStringValue(addr, ((Domain_Type) jcasType).casFeatCode_id, v);
+  protected void setStringFeature(String name, String value) {
+    Feature feature = getType().getFeatureByBaseName(name);
+    if (feature != null) {
+      setStringValue(feature, value);
+    }
   }
 
-  public String getName() {
-    if (Domain_Type.featOkTst && ((Domain_Type) jcasType).casFeat_name == null)
-      jcasType.jcas.throwFeatMissing("name", "org.texttechnologylab.annotation.domain.Domain");
-    return jcasType.ll_cas.ll_getStringValue(addr, ((Domain_Type) jcasType).casFeatCode_name);
+  protected int getIntFeature(String name) {
+    Feature feature = getType().getFeatureByBaseName(name);
+    return feature == null ? 0 : getIntValue(feature);
   }
 
-  public void setName(String v) {
-    if (Domain_Type.featOkTst && ((Domain_Type) jcasType).casFeat_name == null)
-      jcasType.jcas.throwFeatMissing("name", "org.texttechnologylab.annotation.domain.Domain");
-    jcasType.ll_cas.ll_setStringValue(addr, ((Domain_Type) jcasType).casFeatCode_name, v);
+  protected void setIntFeature(String name, int value) {
+    Feature feature = getType().getFeatureByBaseName(name);
+    if (feature != null) {
+      setIntValue(feature, value);
+    }
   }
 
-  public String getUri() {
-    if (Domain_Type.featOkTst && ((Domain_Type) jcasType).casFeat_uri == null)
-      jcasType.jcas.throwFeatMissing("uri", "org.texttechnologylab.annotation.domain.Domain");
-    return jcasType.ll_cas.ll_getStringValue(addr, ((Domain_Type) jcasType).casFeatCode_uri);
+  @SuppressWarnings("unchecked")
+  protected <T extends FeatureStructure> T getFeature(String name) {
+    Feature feature = getType().getFeatureByBaseName(name);
+    return feature == null ? null : (T) getFeatureValue(feature);
   }
 
-  public void setUri(String v) {
-    if (Domain_Type.featOkTst && ((Domain_Type) jcasType).casFeat_uri == null)
-      jcasType.jcas.throwFeatMissing("uri", "org.texttechnologylab.annotation.domain.Domain");
-    jcasType.ll_cas.ll_setStringValue(addr, ((Domain_Type) jcasType).casFeatCode_uri, v);
+  protected void setFeature(String name, FeatureStructure value) {
+    Feature feature = getType().getFeatureByBaseName(name);
+    if (feature != null) {
+      setFeatureValue(feature, value);
+    }
   }
 
-  public String getMetadata() {
-    if (Domain_Type.featOkTst && ((Domain_Type) jcasType).casFeat_metadata == null)
-      jcasType.jcas.throwFeatMissing("metadata", "org.texttechnologylab.annotation.domain.Domain");
-    return jcasType.ll_cas.ll_getStringValue(addr, ((Domain_Type) jcasType).casFeatCode_metadata);
-  }
+  public String getId() { return getStringFeature("id"); }
 
-  public void setMetadata(String v) {
-    if (Domain_Type.featOkTst && ((Domain_Type) jcasType).casFeat_metadata == null)
-      jcasType.jcas.throwFeatMissing("metadata", "org.texttechnologylab.annotation.domain.Domain");
-    jcasType.ll_cas.ll_setStringValue(addr, ((Domain_Type) jcasType).casFeatCode_metadata, v);
-  }
+  public void setId(String value) { setStringFeature("id", value); }
+
+  public String getName() { return getStringFeature("name"); }
+
+  public void setName(String value) { setStringFeature("name", value); }
+
+  public String getUri() { return getStringFeature("uri"); }
+
+  public void setUri(String value) { setStringFeature("uri", value); }
+
+  public String getMetadata() { return getStringFeature("metadata"); }
+
+  public void setMetadata(String value) { setStringFeature("metadata", value); }
 }
